@@ -1,0 +1,92 @@
+site_name: GOG Companion
+site_description: Make your GOG library actually run on Linux. A doctor, patcher and crash explainer for the Heroic Games Launcher.
+site_url: https://doochman.github.io/gog-setup-wizard/
+repo_url: https://github.com/doochman/gog-setup-wizard
+repo_name: doochman/gog-setup-wizard
+edit_uri: edit/main/docs/
+copyright: MIT licensed. Not affiliated with GOG or the Heroic Games Launcher project.
+
+theme:
+  name: material
+  icon:
+    logo: material/gamepad-variant
+    repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle: { icon: material/weather-sunny, name: Switch to light mode }
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: amber
+      toggle: { icon: material/weather-night, name: Switch to dark mode }
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.action.edit
+
+nav:
+  - Home: index.md
+  - Guide:
+      - Getting started: getting-started.md
+      - Command reference: commands.md
+      - Diagnosing crashes: diagnosing-crashes.md
+      - Troubleshooting & FAQ: troubleshooting.md
+  - Internals:
+      - How it works: how-it-works.md
+      - Per-game fixes: per-game-fixes.md
+      - Field notes: field-notes.md
+  - Project:
+      - Contributing: contributing.md
+      - Changelog: changelog.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/doochman/gog-setup-wizard
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/gog-companion/
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
