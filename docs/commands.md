@@ -201,13 +201,13 @@ you gave it no command, and still the default.
 
 | Status | Ready? | Meaning | Usual fix |
 |---|---|---|---|
-| `ok` | **YES** | Everything checked out. | Play. |
-| `needs_deps` | no | Missing winetricks components, a missing emulator, or a confirmed per-game fix not applied yet. | `patch` |
-| `missing_prefix` | no | Heroic recorded a prefix path, but it doesn't exist. | `patch`, or launch once in Heroic |
-| `broken_launcher` | no | The game starts through a launcher known to hang under Wine. | `patch` |
-| `missing_exe` | no | The game's executable isn't where its manifest says. | Repair the install in Heroic |
-| `unknown_prefix` | no | Heroic has no prefix on record for this game. | Launch it once in Heroic, then `doctor` |
-| `unverified` | no | Scanned but not checked yet. | `verify` or `doctor` |
+| <span class="st st-ok">ok</span> | **YES** | Everything checked out. | Play. |
+| <span class="st st-warn">needs_deps</span> | no | Missing winetricks components, a missing emulator, or a confirmed per-game fix not applied yet. | `patch` |
+| <span class="st st-bad">missing_prefix</span> | no | Heroic recorded a prefix path, but it doesn't exist. | `patch`, or launch once in Heroic |
+| <span class="st st-bad">broken_launcher</span> | no | The game starts through a launcher known to hang under Wine. | `patch` |
+| <span class="st st-bad">missing_exe</span> | no | The game's executable isn't where its manifest says. | Repair the install in Heroic |
+| <span class="st st-meh">unknown_prefix</span> | no | Heroic has no prefix on record for this game. | Launch it once in Heroic, then `doctor` |
+| <span class="st st-meh">unverified</span> | no | Scanned but not checked yet. | `verify` or `doctor` |
 
 ## Exit codes
 

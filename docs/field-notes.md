@@ -18,6 +18,10 @@ Function names in notes 1 to 18 refer to the original bash script (kept in
 the Python package keeps the same names wherever it can, and every fix carries
 the note number in a comment beside it.
 
+!!! info "Prefer monsters?"
+    The same nineteen bugs, as RPG monsters with HP, attacks and weaknesses,
+    mapped onto the Wine stack: see the [Bestiary](bestiary.md).
+
 !!! tip "Found the next one?"
     "I found the next undocumented Wine/Proton gotcha" is the most welcome
     issue this project can get. See [Contributing](contributing.md).

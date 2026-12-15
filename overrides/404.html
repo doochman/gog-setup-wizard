@@ -1,0 +1,12 @@
+{% extends "main.html" %}
+
+{% block content %}
+<div class="gameover">
+  <h1>GAME OVER</h1>
+  <p>This page wandered into a Wine prefix and never came back.</p>
+  <div class="continue">CONTINUE?
+    <span class="count">9</span>
+  </div>
+  <a class="md-button md-button--primary" href="{{ config.site_url | default(base_url ~ '/', true) }}">▶ INSERT COIN</a>
+</div>
+{% endblock %}

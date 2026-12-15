@@ -2,7 +2,16 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 1.0.0 (unreleased)
+## Unreleased
+
+### Docs
+- A retro CRT / arcade theme: a live terminal replay of `patch` on the home
+  page, hi-score stats, pixel status chips, and a GAME OVER 404 page.
+- New **Bestiary**: all nineteen field notes as RPG monsters, with an
+  interactive map of the Wine stack showing where each one lives.
+- Achievements, and a certain cheat code. Everything honors `prefers-reduced-motion`.
+
+## 1.0.0
 
 The bash script becomes a Python package: `pipx install gog-companion`.
 
