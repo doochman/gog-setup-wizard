@@ -75,6 +75,49 @@ def test_patch_installs_verbs_with_retry_and_force(world, monkeypatch):
 
 See [Per-game fixes → Adding a game](per-game-fixes.md#adding-a-game).
 
+## Sending a fix upstream to umu
+
+A confirmed per-game fix helps the most people as a
+[umu-protonfixes](https://github.com/Open-Wine-Components/umu-protonfixes) fix:
+Heroic, Lutris and other umu launchers apply it automatically. The steps:
+
+1. **Write it as a local protonfix**, named after the game's umu id. A GOG-only
+   game uses `umu-<GOG id>`; a game also sold on Steam uses `umu-<Steam app id>`.
+
+    ```python title="~/.config/protonfixes/localfixes/umu-1207659104.py"
+    """Game fix for Worms 2"""
+
+    from protonfixes import util
+
+
+    def main() -> None:
+        """Start frontend.exe directly instead of the hanging GOG launcher"""
+        util.replace_command(r'GOGLauncher\.exe', 'frontend.exe')
+        util.protontricks('cnc_ddraw')
+    ```
+
+2. **Test it through umu, before and after.** Undo gog-companion's own fix
+   first (`gog-companion restore --only "<game>"`), then run the game once
+   without the local fix and once with it. Your Proton build must bundle
+   protonfixes (look for a `protonfixes/` folder in it).
+
+    ```bash
+    H=~/.var/app/com.heroicgameslauncher.hgl/config/heroic   # Flatpak Heroic
+    cd "<game folder>"
+    STORE=gog GAMEID=umu-<id> UMU_LOG=1 \
+      WINEPREFIX="<the game's prefix>" PROTONPATH="$H/tools/proton/<build>" \
+      "$H/tools/runtimes/umu/umu-run" <Game.exe> [args]
+    ```
+
+    `Using early stage local protonfix` in the output confirms it was picked up.
+    Afterwards, `gog-companion patch --only "<game>"` puts everything back.
+
+3. **Open two PRs**, like
+   [umu-database#172](https://github.com/Open-Wine-Components/umu-database/pull/172) and
+   [umu-protonfixes#710](https://github.com/Open-Wine-Components/umu-protonfixes/pull/710):
+   a row in `umu-database.csv`, and the fix in `gamefixes-gog/`. Run their CI
+   checks locally first (ruff, Pyright, `.github/scripts/check_*.py`, unit tests).
+
 ## Adding a crash signature
 
 Signatures live in `SIGNATURES` in `src/gog_companion/diagnose.py`. Each is a
