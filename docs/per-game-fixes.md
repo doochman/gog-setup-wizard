@@ -12,6 +12,17 @@ and applies them during `patch`.
     as it fixes another one, so nothing here is applied by pattern-matching or
     guessing.
 
+!!! success "Shared upstream, too"
+    Heroic runs Proton games through [umu](https://github.com/Open-Wine-Components/umu-launcher)
+    by default, and umu applies community fixes from
+    [umu-protonfixes](https://github.com/Open-Wine-Components/umu-protonfixes) at launch.
+    The Worms 2 and Worms Forts fixes below have been submitted there
+    ([umu-protonfixes#710](https://github.com/Open-Wine-Components/umu-protonfixes/pull/710),
+    [umu-database#172](https://github.com/Open-Wine-Components/umu-database/pull/172)),
+    tested under `umu-run` before and after. Once merged, they reach every Heroic
+    user, with or without gog-companion. Both versions coexist: whichever runs
+    second finds nothing left to do.
+
 Every fix is:
 
 - **idempotent**: once applied, there's nothing left to detect, so re-running
