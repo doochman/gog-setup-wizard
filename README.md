@@ -97,6 +97,7 @@ Common options: `--only <name-or-id>` to work on one game, `-y` for no prompts,
 - [Diagnosing crashes](https://doochman.github.io/gog-setup-wizard/diagnosing-crashes/): what `diagnose` recognizes, and how to dig further
 - [How it works](https://doochman.github.io/gog-setup-wizard/how-it-works/): the registry, engines, Heroic detection, prefix creation
 - [Per-game fixes](https://doochman.github.io/gog-setup-wizard/per-game-fixes/): what gets patched, and how to add a game
+- [**Bestiary**](https://doochman.github.io/gog-setup-wizard/bestiary/): the same nineteen bugs as RPG monsters, with HP, attacks, weaknesses and loot, mapped onto the Wine stack
 - [**Field notes**](https://doochman.github.io/gog-setup-wizard/field-notes/): the nineteen undocumented failure modes behind the fixes. Why winetricks silently does nothing on a Proton prefix, why Flathub throws `GPG verification enabled, but no summary found`, why a game crashes on its first frame. Worth reading even if you never install this.
 
 ## Coming from `gog-setup.sh`?
